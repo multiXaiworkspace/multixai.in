@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MultiXAi | The Google of AI Tools</title>
+  <meta name="description" content="Discover, compare, and use the best AI tools for content, coding, research, design, and productivity.">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Icons -->
+  <link href="https://unpkg.com/lucide@latest/style.css" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a class="logo" onclick="app.navigate('home')">
+        <i data-lucide="layers"></i> MultiXAi
+      </a>
+      <div class="nav-links">
+        <a href="#" class="nav-link active" onclick="app.navigate('home')">Home</a>
+        <a href="#explore" class="nav-link" onclick="app.navigate('home')">Explore Tools</a>
+        <a href="#pricing" class="nav-link" onclick="app.navigate('home')">Premium</a>
+        <a href="#" class="nav-link" onclick="app.openAuth()">Login</a>
+        <button class="btn btn-primary" onclick="app.openAuth()">Get Started</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HOME VIEW -->
+  <div id="home-view" class="view active">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="container">
+        <h1>All the AI Tools You Need.<br><span class="text-gradient">One Platform.</span></h1>
+        <p>Discover, compare, and use the best AI tools for content, coding, research, design, and productivity — without wasting hours searching.</p>
+        <div class="hero-btns">
+          <button class="btn btn-primary" onclick="app.openAuth()">Get Started</button>
+          <a href="#explore" class="btn btn-outline">Explore Tools</a>
+        </div>
+        
+        <div class="floating-cards-preview">
+          <div class="preview-card">
+            <div class="tool-header">
+               <div class="tool-logo" style="background: #10a37f; color: white;">CG</div>
+               <div class="tool-info">
+                 <div class="tool-name">ChatGPT Pro</div>
+                 <div class="tool-category">Productivity</div>
+               </div>
+            </div>
+            <p style="font-size: 0.8rem; color: #A1A1AA; margin-top: 0.5rem; text-align: left;">Advanced conversational AI model by OpenAI.</p>
+          </div>
+          <div class="preview-card">
+            <div class="tool-header">
+               <div class="tool-logo" style="background: #ea4c89; color: white;">MJ</div>
+               <div class="tool-info">
+                 <div class="tool-name">Midjourney</div>
+                 <div class="tool-category">Design</div>
+               </div>
+            </div>
+          </div>
+          <div class="preview-card">
+            <div class="tool-header">
+               <div class="tool-logo" style="background: #00c4cc; color: white;">CV</div>
+               <div class="tool-info">
+                 <div class="tool-name">Canva Magic</div>
+                 <div class="tool-category">Creative</div>
+               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-value">500+</div>
+            <div class="stat-label">AI Tools</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">50K+</div>
+            <div class="stat-label">Active Users</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">8+</div>
+            <div class="stat-label">Categories</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">Weekly</div>
+            <div class="stat-label">Updates</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section categories">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Explore by Category</h2>
+          <p class="section-subtitle">Find the perfect tool for your specific workflow.</p>
+        </div>
+        
+        <div class="categories-grid" id="categories-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools Directory -->
+    <section class="section directory" id="explore">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Tools Directory</h2>
+          <p class="section-subtitle">Browse and filter our comprehensive database.</p>
+        </div>
+        
+        <div class="tools-filter" id="tools-filter">
+          <button class="filter-btn active">All</button>
+          <button class="filter-btn">Video</button>
+          <button class="filter-btn">Image</button>
+          <button class="filter-btn">Writing</button>
+          <button class="filter-btn">Coding</button>
+        </div>
+
+        <div class="tools-grid" id="tools-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Unlock Premium Access</h2>
+          <p class="section-subtitle">Get unrestricted access to the complete tool directory and exclusive features.</p>
+        </div>
+        
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <div class="plan-name">Monthly</div>
+            <div class="plan-price">$29<span>/month</span></div>
+            <ul class="plan-features">
+              <li><i data-lucide="check-circle"></i> 500+ AI tools</li>
+              <li><i data-lucide="check-circle"></i> Real-time updates</li>
+              <li><i data-lucide="check-circle"></i> Filter by use-case</li>
+            </ul>
+            <button class="btn btn-outline btn-block" onclick="app.openAuth()">Choose Plan</button>
+          </div>
+          
+          <div class="pricing-card highlight">
+            <div class="pricing-badge">MOST POPULAR</div>
+            <div class="plan-name">Yearly</div>
+            <div class="plan-price">$299<span>/year</span></div>
+            <ul class="plan-features">
+              <li><i data-lucide="check-circle"></i> Everything in Monthly</li>
+              <li><i data-lucide="check-circle"></i> Exclusive premium tools list</li>
+              <li><i data-lucide="check-circle"></i> Early access to new listings</li>
+              <li><i data-lucide="check-circle"></i> No ads</li>
+            </ul>
+            <button class="btn btn-primary btn-block" onclick="app.openAuth()">Upgrade Now</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashboard-view" class="view">
+    <div class="dashboard-header">
+      <div class="container">
+        <h1 class="section-title">Welcome to MultiXAi</h1>
+        <p class="section-subtitle">Your AI Command Center</p>
+      </div>
+    </div>
+    
+    <section class="section" style="padding-top: 3rem;">
+      <div class="container">
+        <h3 style="margin-bottom: 2rem;">Free Tools</h3>
+        <div class="tools-grid" id="free-tools-container">
+          <!-- Populated by JS -->
+        </div>
+        
+        <h3 style="margin-top: 4rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.5rem;">
+          <i data-lucide="lock" style="color: var(--accent-primary);"></i> 
+          Premium Tools
+        </h3>
+        <div class="tools-grid" id="premium-tools-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="logo">
+          <i data-lucide="layers"></i> MultiXAi
+        </div>
+        <div class="footer-links">
+          <a href="#" class="footer-link">About</a>
+          <a href="#" class="footer-link">Contact</a>
+          <a href="#" class="footer-link">Privacy</a>
+          <a href="#" class="footer-link">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="auth-card">
+      <i data-lucide="x" class="close-modal" onclick="app.closeAuth()"></i>
+      <div class="auth-header">
+        <h2>Join MultiXAi</h2>
+        <p>Enter your details to continue</p>
+      </div>
+      <form id="auth-form" onsubmit="app.handleLogin(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" class="form-control" placeholder="John Doe" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" class="form-control" placeholder="john@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <div style="display: flex; gap: 0.5rem;">
+             <select class="form-control" style="width: 80px;" required>
+                <option>+1</option>
+                <option>+44</option>
+                <option>+91</option>
+             </select>
+             <input type="tel" class="form-control" placeholder="000-000-0000" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Continue with OTP</button>
+      </form>
+      <div id="otp-step" style="display: none; text-align: center;">
+         <p style="margin-bottom: 1rem; color: var(--text-secondary);">Enter the 4-digit code sent to your phone</p>
+         <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 1.5rem;">
+            <input class="form-control" style="width: 50px; text-align: center; font-size: 1.5rem;" maxlength="1">
+            <input class="form-control" style="width: 50px; text-align: center; font-size: 1.5rem;" maxlength="1">
+            <input class="form-control" style="width: 50px; text-align: center; font-size: 1.5rem;" maxlength="1">
+            <input class="form-control" style="width: 50px; text-align: center; font-size: 1.5rem;" maxlength="1">
+         </div>
+         <button class="btn btn-primary btn-block" onclick="app.completeLogin()">Verify & Login</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unlock Modal -->
+  <div class="modal-overlay" id="unlock-modal">
+    <div class="auth-card" style="text-align: center;">
+      <i data-lucide="x" class="close-modal" onclick="app.closeUnlockModal()"></i>
+      <div style="display: flex; justify-content: center; margin-bottom: 1rem;">
+        <i data-lucide="unlock" style="color: var(--accent-primary); width: 48px; height: 48px;"></i>
+      </div>
+      <h2 style="margin-bottom: 1rem;">Unlock 500+ Premium AI Tools</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 2rem;">Get exclusive access to the highest-rated professional AI tools in our directory.</p>
+      <button class="btn btn-primary btn-block" onclick="app.closeUnlockModal(); app.navigate('home'); setTimeout(()=>window.location.hash='#pricing', 100);">Upgrade to Premium</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
